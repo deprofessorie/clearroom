@@ -1,0 +1,11 @@
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.warnings__item {
+  margin: 0;
+  padding: 2px 8px;
+  background: #fff3cd;
+  border: 1px solid #d9b23a;
+}

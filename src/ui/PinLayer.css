@@ -1,0 +1,100 @@
+.pin-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pin-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  pointer-events: auto;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-btn__dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #111;
+  box-sizing: border-box;
+}
+
+.pin-btn:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.pin-layer__auto {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.pin-layer__status {
+  position: absolute;
+  top: 104px;
+  left: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pin-layer__status--on {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 8px;
+}
+
+.pin-layer__density {
+  position: absolute;
+  top: 72px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+}
+
+.pin-layer__modes {
+  position: absolute;
+  top: 40px;
+  left: 8px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+}
+
+.pin-btn--edge .pin-btn__dot {
+  background: #ffd400;
+  border-radius: 2px;
+}
+
+.pin-btn--grid {
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.pin-btn--grid:hover,
+.pin-btn--grid:focus-visible,
+.pin-btn--grid:active {
+  opacity: 1;
+}

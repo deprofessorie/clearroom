@@ -1,0 +1,42 @@
+.adjust-panel {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adjust-panel h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.adjust-panel__modes {
+  display: flex;
+  gap: 12px;
+}
+
+.adjust-panel__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adjust-panel__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adjust-panel__presets button {
+  padding: 4px 8px;
+}
+
+.adjust-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adjust-panel__field select {
+  padding: 4px;
+}

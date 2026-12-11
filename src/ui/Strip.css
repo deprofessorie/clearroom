@@ -1,0 +1,53 @@
+.strip__list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.strip__item {
+  position: relative;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+.strip__item[data-dirty="true"]::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111;
+}
+.strip__select {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  padding: 6px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.strip__select[aria-current="true"] {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+.strip__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.strip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strip__remove {
+  padding: 2px 8px;
+  margin: 0 6px 6px;
+}

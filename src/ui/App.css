@@ -1,0 +1,90 @@
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.app__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.app__name {
+  font-weight: 600;
+}
+
+.app__strip-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+.app__body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px 1fr 300px;
+}
+
+.app__strip {
+  border-right: 1px solid #d9d9d9;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.app__canvas {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.app__panel {
+  border-left: 1px solid #d9d9d9;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.app__footer {
+  border-top: 1px solid #d9d9d9;
+  min-height: 48px;
+  padding: 8px 12px;
+}
+
+@media (max-width: 719px) {
+  .app__body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .app__strip {
+    display: none;
+    border-right: 0;
+    border-bottom: 1px solid #d9d9d9;
+    max-height: 30vh;
+  }
+
+  .app__strip.app__strip--open {
+    display: block;
+  }
+
+  .app__panel {
+    border-left: 0;
+    border-top: 1px solid #d9d9d9;
+    max-height: 40vh;
+  }
+}
+
+@media (min-width: 720px) {
+  .app__strip {
+    display: block;
+  }
+
+  .app__strip-toggle {
+    display: none;
+  }
+}

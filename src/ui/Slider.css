@@ -1,0 +1,20 @@
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider label {
+  flex: 0 0 110px;
+}
+
+.slider input {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider output {
+  flex: 0 0 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
