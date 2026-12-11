@@ -17,6 +17,36 @@
   font-weight: 600;
 }
 
+.app__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app__choose {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #1b1b1b;
+  background: #f0e6c8;
+  border: 1px solid #b9a670;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.app__choose:hover {
+  background: #e8dbb4;
+}
+
+.app__empty {
+  margin: 0;
+  padding: 48px 16px;
+  color: #5a5a5a;
+  text-align: center;
+}
+
 .app__strip-toggle {
   display: inline-flex;
   align-items: center;

@@ -18,7 +18,8 @@ npm install
 npm run dev     # start the local dev server
 npm run build   # typecheck + production build
 npm test        # unit tests (Vitest)
-npm run e2e     # end-to-end tests (Playwright)
+npm run e2e     # end-to-end + accessibility tests (Playwright)
+npm run e2e:perf  # 12 MP export performance budget (timing gate)
 npm run budget  # first-load JS gzip budget check
 ```
 

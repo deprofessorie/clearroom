@@ -11,7 +11,8 @@
     "build": "tsc -b && tsc -p tsconfig.test.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test",
+    "e2e": "playwright test --project=app",
+    "e2e:perf": "playwright test --project=perf",
     "budget": "node scripts/budget.mjs"
   },
   "dependencies": {

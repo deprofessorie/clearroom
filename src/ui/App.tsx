@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { DragEvent } from 'react'
+import type { ChangeEvent, DragEvent } from 'react'
 import { IngestError, ingest } from '../core/ingest'
 import { opDefaults } from '../core/types'
 import type { DocJob, Op, OpList, Warning, WarpModel } from '../core/types'
@@ -77,6 +77,7 @@ export function App() {
   const [warnings, setWarnings] = useState<Warning[]>([])
   const [preview, setPreview] = useState<{ jobId: string; data: ImageData } | null>(null)
   const dropSeqRef = useRef(0)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
   const jobSeqRef = useRef(0)
   const sessionRef = useRef(session)
   const bitmapsRef = useRef(bitmaps)
@@ -104,9 +105,7 @@ export function App() {
     event.preventDefault()
   }
 
-  async function handleDrop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault()
-    const files = Array.from(event.dataTransfer.files)
+  async function addFiles(files: File[]) {
     if (files.length === 0) return
     const seq = ++dropSeqRef.current
     const created: { job: DocJob; bitmap: ImageBitmap; thumb: string | null }[] = []
@@ -187,6 +186,18 @@ export function App() {
       const first = created[0]
       viewport.fit(first.bitmap.width, first.bitmap.height)
     }
+  }
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault()
+    void addFiles(Array.from(event.dataTransfer.files))
+  }
+
+  function handleChoose(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.currentTarget.files ?? [])
+    // Reset so choosing the same file twice still fires onChange.
+    event.currentTarget.value = ''
+    void addFiles(files)
   }
 
   function handleSelect(id: string) {
@@ -326,15 +337,33 @@ export function App() {
     >
       <div className="app__topbar">
         <span className="app__name">{strings.appName}</span>
-        <button
-          type="button"
-          className="app__strip-toggle"
-          aria-expanded={stripOpen}
-          aria-controls="photo-strip"
-          onClick={() => setStripOpen((open) => !open)}
-        >
-          {strings.toggleStrip}
-        </button>
+        <div className="app__topbar-actions">
+          <button
+            type="button"
+            className="app__choose"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {strings.chooseFiles}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            data-testid="file-input"
+            onChange={handleChoose}
+          />
+          <button
+            type="button"
+            className="app__strip-toggle"
+            aria-expanded={stripOpen}
+            aria-controls="photo-strip"
+            onClick={() => setStripOpen((open) => !open)}
+          >
+            {strings.toggleStrip}
+          </button>
+        </div>
       </div>
       <div className="app__body">
         <section
@@ -352,6 +381,7 @@ export function App() {
           />
         </section>
         <section aria-label={strings.canvas} className="app__canvas">
+          {activeBitmap ? null : <p className="app__empty">{strings.emptyHint}</p>}
           <Canvas
             bitmap={activeBitmap}
             viewport={viewport}

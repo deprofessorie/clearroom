@@ -72,4 +72,6 @@ export const strings = {
   aspectId1: 'ID-1',
   aspectReceipt: 'Receipt',
   snapToPaper: 'Snap to paper shape',
+  chooseFiles: 'Choose files',
+  emptyHint: 'Drag a photo here, or choose files.',
 } as const
